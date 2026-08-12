@@ -178,6 +178,7 @@ type LoginFormData = z.infer<typeof loginSchema>;
 const EmployeeLoginPage = () => {
     const [showPassword, setShowPassword] = useState(false);
     const [loginError, setLoginError] = useState<string | null>(null);
+    const [demoSubmitting, setDemoSubmitting] = useState(false);
 
     const {
         register,
@@ -213,6 +214,20 @@ const EmployeeLoginPage = () => {
             const message = error?.message || "Something went wrong. Please try again.";
             setLoginError(message);
             toast.error(message);
+        }
+    };
+
+    const handleDemoLogin = async () => {
+        setLoginError(null);
+        setDemoSubmitting(true);
+
+        try {
+            await onSubmit({
+                email: "umar.shahid@example.com",
+                password: "Umar@2026",
+            });
+        } finally {
+            setDemoSubmitting(false);
         }
     };
 
@@ -393,9 +408,9 @@ const EmployeeLoginPage = () => {
 
                             <button
                                 type="submit"
-                                disabled={isSubmitting}
+                                disabled={isSubmitting || demoSubmitting}
                                 className="w-full flex items-center justify-center gap-2
-                                text-white py-3 rounded-lg transition font-medium shadow-sm disabled:opacity-60"
+                                text-white py-3 rounded-lg transition font-medium shadow-sm disabled:opacity-60 cursor-pointer"
                                 style={{
                                     background: "linear-gradient(90deg, #1447E6 0%, #0c2a8f 100%)",
                                 }}
@@ -409,6 +424,22 @@ const EmployeeLoginPage = () => {
                                     </>
                                 ) : (
                                     "Sign in"
+                                )}
+                            </button>
+
+                            <button
+                                type="button"
+                                disabled={isSubmitting || demoSubmitting}
+                                onClick={handleDemoLogin}
+                                className="w-full flex items-center justify-center gap-2 border border-transparent bg-gradient-to-r from-[#1447E6] via-[#0f3eb5] to-[#0c2a8f] text-white py-3 rounded-lg shadow-sm transition duration-200 ease-in-out hover:brightness-110 disabled:opacity-60 cursor-pointer"
+                            >
+                                {demoSubmitting ? (
+                                    <>
+                                        <Loader2 className="h-5 w-5 animate-spin" />
+                                        Demo login...
+                                    </>
+                                ) : (
+                                    "Demo Login"
                                 )}
                             </button>
                         </form>
