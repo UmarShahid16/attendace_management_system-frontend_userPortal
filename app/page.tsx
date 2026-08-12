@@ -162,13 +162,8 @@
 // }
 
 // app/page.tsx
-import EventCard from "@/components/EventCard";
-import DashboardPage from "./pages/Dashboard/page";
+import { redirect } from "next/navigation";
 
 export default function Home() {
-  return (
-    <>
-      <EventCard />
-    </>
-  );
+  redirect("/login");
 }
